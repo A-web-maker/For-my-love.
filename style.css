@@ -1,0 +1,270 @@
+/* Reset and base styles */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #f5baff, #a3c9ff);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+/* Hidden screen style */
+.hidden {
+  display: none;
+}
+
+/* Fade in for title */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse button */
+.pulse-button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  animation: pulse 2s infinite;
+  transition: transform 0.3s ease;
+}
+
+.pulse-button:hover {
+  transform: scale(1.1);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* Slide-in text on animated screen */
+.slide-in {
+  opacity: 0;
+  transform: translateX(-50px);
+  animation: slideIn 1.5s ease forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Floating shape styles */
+.floating-shapes {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.circle, .square, .triangle {
+  width: 60px;
+  height: 60px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.circle {
+  background: #ff6ec7;
+  border-radius: 50%;
+}
+
+.square {
+  background: #00f2ff;
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 60px solid #fff700;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+/* Flower styles */
+.flower {
+  display: inline-block;
+  margin: 10px;
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.petal {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #ff69b4;
+  border-radius: 50%;
+  top: 15px;
+  left: 15px;
+  transform-origin: 15px 45px;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(72deg); }
+.petal:nth-child(3) { transform: rotate(144deg); }
+.petal:nth-child(4) { transform: rotate(216deg); }
+.petal:nth-child(5) { transform: rotate(288deg); }
+
+.center {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 10px;
+  height: 10px;
+  background: #ffd700;
+  border-radius: 50%;
+}
+
+#message {
+  margin-top: 30px;
+  font-size: 2rem;
+  color: #ff69b4;
+  font-weight: bold;
+  animation: fadeInUp 2s ease-out forwards;
+}
+
+/* Rose styles */
+.rose {
+  display: inline-block;
+  margin: 10px;
+  position: relative;
+  width: 60px;
+  height: 80px;
+}
+
+.rose-petal {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 20px 20px, #ff3366 60%, #b8003a 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity: 0.9;
+}
+
+.rose-petal:nth-child(1) { top: 10px; left: 10px; z-index: 3; }
+.rose-petal:nth-child(2) { top: 0px; left: 0px; transform: rotate(-20deg); z-index: 2; }
+.rose-petal:nth-child(3) { top: 0px; left: 20px; transform: rotate(20deg); z-index: 2; }
+.rose-petal:nth-child(4) { top: 20px; left: 0px; transform: rotate(-10deg); z-index: 1; }
+.rose-petal:nth-child(5) { top: 20px; left: 20px; transform: rotate(10deg); z-index: 1; }
+
+.rose-center {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle at 15px 15px, #ff6699 70%, #b8003a 100%);
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.rose-stem {
+  position: absolute;
+  top: 55px;
+  left: 28px;
+  width: 4px;
+  height: 25px;
+  background: linear-gradient(to bottom, #228b22 60%, #145214 100%);
+  border-radius: 2px;
+  z-index: 0;
+}
+
+#flower-area {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.flower {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  animation: fall 6s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0.7;
+  }
+}
+
+/* Rose */
+.rose {
+  border-radius: 50%;
+  background: radial-gradient(circle at 15px 15px, #ff3366 60%, #b8003a 100%);
+  box-shadow: 0 0 8px #b8003a;
+}
+
+/* Sunflower */
+.sunflower {
+  background: radial-gradient(circle at 20px 20px, #ffd700 70%, #ffec8b 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffd700;
+  position: relative;
+}
+.sunflower::after {
+  content: '';
+  position: absolute;
+  top: 12px; left: 12px;
+  width: 16px; height: 16px;
+  background: #8b5a2b;
+  border-radius: 50%;
+}
+
+/* Dandelion */
+.dandelion {
+  background: radial-gradient(circle at 20px 20px, #fff 80%, #eee 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff;
+  position: relative;
+}
+.dandelion::after {
+  content: '';
+  position: absolute;
+  top: 18px; left: 18px;
+  width: 4px; height: 4px;
+  background: #ccc;
+  border-radius: 50%;
+}
