@@ -5,17 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Romantic Flowers Poem</title>
   <link rel="stylesheet" href="style.css" />
-  <p>Your IP address is: <span id="visitor-ip">Loading...</span></p>
-
-<script>
-  fetch('https://api.ipify.org?format=json')
-    .then(res => res.json())
-    .then(data => {
-      document.getElementById('visitor-ip').textContent = data.ip;
-    })
-    .catch(() => {
-      document.getElementById('visitor-ip').textContent = 'Unable to retrieve IP.';
-    });
+  
 </script>
 
 </head>
@@ -71,4 +61,5 @@
   <script src="script.js"></script>
 </body>
 </html>
+
 
